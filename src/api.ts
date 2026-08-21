@@ -1,28 +1,88 @@
-// api.ts - Handles all communication with the FastAPI backend
+// api.ts - Centralized communication with the FastAPI backend
 
-const API_BASE_URL = `${import.meta.env.VITE_API_URL}/api`;
+// ============================================================
+// API CONFIGURATION
+// ============================================================
 
-// Helper function for API requests
+const API_URL = import.meta.env.VITE_API_URL;
+
+if (!API_URL) {
+  throw new Error(
+    "VITE_API_URL is not configured. Add it to your Vercel environment variables.",
+  );
+}
+
+// Remove trailing slash if one was accidentally added
+const API_BASE_URL = `${API_URL.replace(/\/+$/, "")}/api`;
+
+// ============================================================
+// GENERIC API REQUEST
+// ============================================================
+
 async function apiRequest(
   endpoint: string,
-  options?: RequestInit,
+  options: RequestInit = {},
 ) {
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
     ...options,
     headers: {
-      "Content-Type": "application/json",
-      ...options?.headers,
+      Accept: "application/json",
+      ...options.headers,
     },
   });
 
   if (!response.ok) {
-    const errorText = await response.text().catch(() => "");
+    let errorMessage = response.statusText;
+
+    try {
+      const errorData = await response.json();
+
+      if (typeof errorData?.detail === "string") {
+        errorMessage = errorData.detail;
+      } else if (typeof errorData?.message === "string") {
+        errorMessage = errorData.message;
+      } else {
+        errorMessage = JSON.stringify(errorData);
+      }
+    } catch {
+      try {
+        errorMessage = await response.text();
+      } catch {
+        // Keep statusText
+      }
+    }
+
     throw new Error(
-      `API request failed (${response.status}): ${errorText || response.statusText}`,
+      `API request failed (${response.status}): ${errorMessage}`,
     );
   }
 
+  // Handle empty responses
+  if (response.status === 204) {
+    return null;
+  }
+
   return response.json();
+}
+
+// ============================================================
+// ADMIN - AUTHENTICATION
+// ============================================================
+
+export async function loginAdmin(
+  email: string,
+  password: string,
+) {
+  return apiRequest("/auth/login", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      email,
+      password,
+    }),
+  });
 }
 
 // ============================================================
@@ -60,6 +120,9 @@ export async function fetchResources() {
 export async function submitQuoteRequest(data: any) {
   return apiRequest("/quote-requests", {
     method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
     body: JSON.stringify(data),
   });
 }
@@ -71,34 +134,62 @@ export async function submitQuoteRequest(data: any) {
 export async function createProduct(data: any) {
   return apiRequest("/products", {
     method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
     body: JSON.stringify(data),
   });
 }
 
 export async function uploadFile(file: File) {
   const formData = new FormData();
+
   formData.append("file", file);
 
   const response = await fetch(`${API_BASE_URL}/upload`, {
     method: "POST",
+    headers: {
+      Accept: "application/json",
+    },
     body: formData,
   });
 
   if (!response.ok) {
-    const errorText = await response.text().catch(() => "");
+    let errorMessage = response.statusText;
+
+    try {
+      const errorData = await response.json();
+
+      if (typeof errorData?.detail === "string") {
+        errorMessage = errorData.detail;
+      } else {
+        errorMessage = JSON.stringify(errorData);
+      }
+    } catch {
+      try {
+        errorMessage = await response.text();
+      } catch {
+        // Keep statusText
+      }
+    }
+
     throw new Error(
-      `File upload failed (${response.status}): ${
-        errorText || response.statusText
-      }`,
+      `File upload failed (${response.status}): ${errorMessage}`,
     );
   }
 
   return response.json();
 }
 
-export async function updateProduct(id: string, data: any) {
+export async function updateProduct(
+  id: string,
+  data: any,
+) {
   return apiRequest(`/products/${id}`, {
     method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
     body: JSON.stringify(data),
   });
 }
@@ -116,13 +207,22 @@ export async function deleteProduct(id: string) {
 export async function createCategory(data: any) {
   return apiRequest("/categories", {
     method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
     body: JSON.stringify(data),
   });
 }
 
-export async function updateCategory(id: string, data: any) {
+export async function updateCategory(
+  id: string,
+  data: any,
+) {
   return apiRequest(`/categories/${id}`, {
     method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
     body: JSON.stringify(data),
   });
 }
@@ -140,13 +240,22 @@ export async function deleteCategory(id: string) {
 export async function createBrand(data: any) {
   return apiRequest("/brands", {
     method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
     body: JSON.stringify(data),
   });
 }
 
-export async function updateBrand(id: string, data: any) {
+export async function updateBrand(
+  id: string,
+  data: any,
+) {
   return apiRequest(`/brands/${id}`, {
     method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
     body: JSON.stringify(data),
   });
 }
@@ -168,13 +277,22 @@ export async function fetchUsers() {
 export async function createUser(data: any) {
   return apiRequest("/users", {
     method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
     body: JSON.stringify(data),
   });
 }
 
-export async function updateUser(id: string, data: any) {
+export async function updateUser(
+  id: string,
+  data: any,
+) {
   return apiRequest(`/users/${id}`, {
     method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
     body: JSON.stringify(data),
   });
 }
@@ -193,9 +311,15 @@ export async function fetchQuoteRequests() {
   return apiRequest("/quote-requests");
 }
 
-export async function updateQuoteRequest(id: string, data: any) {
+export async function updateQuoteRequest(
+  id: string,
+  data: any,
+) {
   return apiRequest(`/quote-requests/${id}`, {
     method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
     body: JSON.stringify(data),
   });
 }
@@ -208,9 +332,17 @@ export async function fetchSettings() {
   return apiRequest("/settings");
 }
 
-export async function updateSetting(key: string, value: string) {
+export async function updateSetting(
+  key: string,
+  value: string,
+) {
   return apiRequest(`/settings/${key}`, {
     method: "PUT",
-    body: JSON.stringify({ value }),
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      value,
+    }),
   });
 }
