@@ -2,7 +2,7 @@ import { useState, useEffect } from "react"
 import { Link } from "react-router-dom"
 import { Plus, Search, Edit, Trash2, Copy, Eye, MoreVertical, Star } from "lucide-react"
 import AdminLayout from "../../components/AdminLayout"
-import { fetchProducts, fetchCategories, fetchBrands } from "../../api"
+import { fetchProducts, fetchCategories, fetchBrands, deleteProduct, getImageUrl } from "../../api"
 
 export default function AdminProducts() {
   const [search, setSearch] = useState("")
@@ -98,7 +98,7 @@ export default function AdminProducts() {
                   <td className="py-3.5 px-4">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-lg overflow-hidden bg-slate-100 flex-shrink-0">
-                        <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
+                        <img src={getImageUrl(product.image)} alt={product.name} className="w-full h-full object-cover" />
                       </div>
                       <div>
                         <p className="font-medium text-navy-900 text-sm">{product.name}</p>

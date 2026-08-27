@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react"
 import { Upload, Trash2 } from "lucide-react"
 import AdminLayout from "../../components/AdminLayout"
 
-import { fetchSettings, updateSetting, uploadFile } from "../../api"
+import { fetchSettings, updateSetting, uploadFile, getImageUrl } from "../../api"
 
 interface Setting {
   key: string
@@ -91,7 +91,7 @@ export default function AdminSettings() {
                   {setting.value ? (
                     <div className="relative rounded-xl overflow-hidden border border-slate-200 group h-48">
                       <img
-                        src={setting.value}
+                        src={getImageUrl(setting.value)}
                         alt={setting.label || setting.key}
                         className="w-full h-full object-cover"
                       />

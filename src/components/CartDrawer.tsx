@@ -2,7 +2,7 @@ import { useState } from "react"
 import { Link } from "react-router-dom"
 import { X, Minus, Plus, Trash2, ShoppingBag, ArrowRight, CheckCircle2 } from "lucide-react"
 import { useCart } from "../context/CartContext"
-import { submitQuoteRequest } from "../api"
+import { submitQuoteRequest, getImageUrl } from "../api"
 
 interface CartDrawerProps {
   open: boolean
@@ -183,7 +183,7 @@ export default function CartDrawer({ open, onClose }: CartDrawerProps) {
                   {/* Image */}
                   <div className="w-20 h-20 rounded-lg overflow-hidden bg-slate-100 flex-shrink-0">
                     <img
-                      src={item.image}
+                      src={getImageUrl(item.image)}
                       alt={item.name}
                       className="w-full h-full object-cover"
                     />

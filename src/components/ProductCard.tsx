@@ -3,6 +3,7 @@ import { Link } from "react-router-dom"
 import { ArrowRight, MessageCircle, ShoppingBag, Check } from "lucide-react"
 import { COMPANY } from "../data"
 import { useCart } from "../context/CartContext"
+import { getImageUrl } from "../api"
 
 interface Product {
   id: string
@@ -53,7 +54,7 @@ export default function ProductCard({ product, categoryName, brandName }: Produc
     <div className="bg-white rounded-xl border border-slate-100 overflow-hidden hover:shadow-lg hover:border-slate-200 transition-all duration-300 group flex flex-col">
       <div className="relative overflow-hidden bg-slate-50 aspect-[4/3]">
         <img
-          src={product.image}
+          src={getImageUrl(product.image)}
           alt={product.name}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />

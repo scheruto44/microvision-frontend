@@ -3,7 +3,7 @@ import { useParams, Link } from "react-router-dom"
 import { ChevronRight, Download, FileText, Check, MessageCircle, ShoppingBag } from "lucide-react"
 import { COMPANY } from "../data"
 import ProductCard from "../components/ProductCard"
-import { fetchProduct, fetchProducts, fetchCategories, fetchBrands } from "../api"
+import { fetchProduct, fetchProducts, fetchCategories, fetchBrands, getImageUrl } from "../api"
 import { useCart } from "../context/CartContext"
 
 export default function ProductPage() {
@@ -61,7 +61,7 @@ export default function ProductPage() {
   }
 
   const waMessage = `Hello Microvision, I am interested in the ${product.name}. I would like to receive more information and a quotation.`
-  const productImages = product.images?.length > 0 ? product.images.map((img: any) => img.url || img) : [product.image]
+  const productImages = product.images?.length > 0 ? product.images.map((img: any) => getImageUrl(img.url || img)) : [getImageUrl(product.image)]
   const tabs = ["overview", "specifications", "applications", "benefits"]
 
   return (

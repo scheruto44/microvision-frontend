@@ -2,7 +2,7 @@ import { useState, useEffect } from "react"
 import { Link } from "react-router-dom"
 import { ChevronRight, MessageCircle, Check, Trash2, Minus, Plus, ShoppingBag } from "lucide-react"
 import { COMPANY } from "../data"
-import { fetchCategories, fetchProducts, submitQuoteRequest } from "../api"
+import { fetchCategories, fetchProducts, submitQuoteRequest, getImageUrl } from "../api"
 import { useCart } from "../context/CartContext"
 
 export default function RequestQuotePage() {
@@ -138,7 +138,7 @@ export default function RequestQuotePage() {
                   {cartItems.map((item) => (
                     <div key={item.id} className="flex items-center gap-4 p-4">
                       <div className="w-14 h-14 rounded-lg overflow-hidden bg-white border border-slate-100 flex-shrink-0">
-                        <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                        <img src={getImageUrl(item.image)} alt={item.name} className="w-full h-full object-cover" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-semibold text-navy-900 truncate">{item.name}</p>

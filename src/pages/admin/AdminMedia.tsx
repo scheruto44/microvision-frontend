@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { Upload, Search, Trash2, Copy, FileText, Image } from "lucide-react"
 import AdminLayout from "../../components/AdminLayout"
+import { getImageUrl } from "../../api"
 
 
 export default function AdminMedia() {
@@ -59,7 +60,7 @@ export default function AdminMedia() {
           <div key={file.id} className="group bg-white border border-slate-100 rounded-xl overflow-hidden hover:shadow-md hover:border-slate-200 transition-all">
             {file.type === "image" ? (
               <div className="aspect-square overflow-hidden bg-slate-100">
-                <img src={file.url} alt={file.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                <img src={getImageUrl(file.url)} alt={file.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
               </div>
             ) : (
               <div className="aspect-square bg-red-50 flex items-center justify-center">

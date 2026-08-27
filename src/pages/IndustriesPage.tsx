@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react"
 import { Link, useParams } from "react-router-dom"
 import { FlaskConical, Microscope, Building2, Activity, GraduationCap, Heart, ArrowRight, Check, ChevronRight } from "lucide-react"
-import { fetchIndustries } from "../api"
+import { fetchIndustries, getImageUrl } from "../api"
 
 const ICON_MAP: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
   FlaskConical, Microscope, Building2, Activity, GraduationCap, Heart,
@@ -189,7 +189,7 @@ export default function IndustriesPage() {
                 className="group relative overflow-hidden rounded-2xl border border-slate-100 hover:shadow-lg transition-all duration-300"
               >
                 <div className="aspect-[4/3] overflow-hidden">
-                  <img src={ind.image} alt={ind.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <img src={getImageUrl(ind.image)} alt={ind.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/20 to-transparent" />
                 </div>
                 <div className="absolute bottom-0 left-0 right-0 p-6">

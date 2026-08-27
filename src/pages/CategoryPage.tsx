@@ -2,7 +2,7 @@ import { useState, useEffect } from "react"
 import { useParams, Link } from "react-router-dom"
 import { ChevronRight } from "lucide-react"
 import ProductCard from "../components/ProductCard"
-import { fetchCategories, fetchProducts, fetchBrands } from "../api"
+import { fetchCategories, fetchProducts, fetchBrands, getImageUrl } from "../api"
 
 export default function CategoryPage() {
   const [category, setCategory] = useState<any>(null)
@@ -68,7 +68,7 @@ export default function CategoryPage() {
 
       {/* Category image banner */}
       <div className="relative h-48 overflow-hidden">
-        <img src={category.image} alt={category.name} className="w-full h-full object-cover" />
+        <img src={getImageUrl(category.image)} alt={category.name} className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-navy-900/30" />
       </div>
 

@@ -346,3 +346,19 @@ export async function updateSetting(
     }),
   });
 }
+
+export function getImageUrl(url: string | undefined | null): string {
+  if (!url) return "";
+  if (url.startsWith("http://") || url.startsWith("https://")) {
+    if (url.includes("localhost")) {
+      const apiBase = API_URL.replace(/\/+$/, "");
+      return url.replace(/^https?:\/\/[^/]+/, apiBase);
+    }
+    return url;
+  }
+  const apiBase = API_URL.replace(/\/+$/, "");
+  if (url.startsWith("/")) {
+    return `${apiBase}${url}`;
+  }
+  return `${apiBase}/${url}`;
+}

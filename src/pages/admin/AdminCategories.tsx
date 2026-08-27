@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react"
 import { Plus, Edit, Trash2, Eye, X } from "lucide-react"
 import AdminLayout from "../../components/AdminLayout"
-import { fetchCategories, createCategory, updateCategory, deleteCategory, uploadFile } from "../../api"
+import { fetchCategories, createCategory, updateCategory, deleteCategory, uploadFile, getImageUrl } from "../../api"
 
 export default function AdminCategories() {
   const [showForm, setShowForm] = useState(false)
@@ -139,7 +139,7 @@ export default function AdminCategories() {
                 />
                 {form.image ? (
                   <div className="relative rounded-xl overflow-hidden border border-slate-200 group h-32">
-                    <img src={form.image} alt="Category preview" className="w-full h-full object-cover" />
+                    <img src={getImageUrl(form.image)} alt="Category preview" className="w-full h-full object-cover" />
                     <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
                       <button type="button" onClick={() => fileInputRef.current?.click()} className="p-2 bg-white rounded-lg text-navy-900 hover:bg-red-50">
                         <Plus size={16} />
@@ -204,7 +204,7 @@ export default function AdminCategories() {
         ) : categories.map((cat) => (
           <div key={cat.id} className="bg-white border border-slate-100 rounded-xl overflow-hidden hover:shadow-md transition-all">
             <div className="aspect-video overflow-hidden bg-slate-100">
-              <img src={cat.image} alt={cat.name} className="w-full h-full object-cover" />
+              <img src={getImageUrl(cat.image)} alt={cat.name} className="w-full h-full object-cover" />
             </div>
             <div className="p-4">
               <h3 className="font-bold text-navy-900 text-sm mb-1" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{cat.name}</h3>

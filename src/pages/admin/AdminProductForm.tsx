@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router-dom"
 import { Plus, Trash2, Upload, X } from "lucide-react"
 import { useRef } from "react"
 import AdminLayout from "../../components/AdminLayout"
-import { fetchProduct, createProduct, updateProduct, fetchCategories, fetchBrands, uploadFile } from "../../api"
+import { fetchProduct, createProduct, updateProduct, fetchCategories, fetchBrands, uploadFile, getImageUrl } from "../../api"
 
 export default function AdminProductForm() {
   const { productId } = useParams<{ productId: string }>()
@@ -401,7 +401,7 @@ export default function AdminProductForm() {
               />
               {form.image ? (
                 <div className="relative rounded-xl overflow-hidden border border-slate-200 group">
-                  <img src={form.image} alt="Product preview" className="w-full h-48 object-cover" />
+                  <img src={getImageUrl(form.image)} alt="Product preview" className="w-full h-48 object-cover" />
                   <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
                     <button type="button" onClick={() => fileInputRef.current?.click()} className="p-2 bg-white rounded-lg text-navy-900 hover:bg-red-50">
                       <Upload size={16} />

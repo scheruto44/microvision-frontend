@@ -2,7 +2,7 @@ import { useState, useEffect } from "react"
 import { Link } from "react-router-dom"
 import { ArrowRight, ChevronRight, Shield, Award, Headphones, Users, MessageCircle, FlaskConical, Microscope, Building2, Activity, GraduationCap, Heart } from "lucide-react"
 import { COMPANY } from "../data"
-import { fetchCategories, fetchSolutions, fetchSettings } from "../api"
+import { fetchCategories, fetchSolutions, fetchSettings, getImageUrl } from "../api"
 
 const ICON_MAP: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
   FlaskConical,
@@ -43,7 +43,7 @@ export default function HomePage() {
         {/* Background image with overlay */}
         <div className="absolute inset-0">
           <img
-            src={settings.hero_image || "https://images.unsplash.com/photo-1576086213369-97a306d36557?w=1800&h=1000&fit=crop&auto=format"}
+            src={getImageUrl(settings.hero_image) || "https://images.unsplash.com/photo-1576086213369-97a306d36557?w=1800&h=1000&fit=crop&auto=format"}
             alt="Medical laboratory"
             className="w-full h-full object-cover"
           />
@@ -155,7 +155,7 @@ export default function HomePage() {
               >
                 <div className="aspect-[4/3] bg-slate-100 overflow-hidden">
                   <img
-                    src={cat.image}
+                    src={getImageUrl(cat.image)}
                     alt={cat.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
@@ -252,7 +252,7 @@ export default function HomePage() {
             </div>
             <div className="relative">
               <img
-                src={settings.why_us_image || "https://images.unsplash.com/photo-1530026405186-ed1f139313f3?w=700&h=500&fit=crop&auto=format"}
+                src={getImageUrl(settings.why_us_image) || "https://images.unsplash.com/photo-1530026405186-ed1f139313f3?w=700&h=500&fit=crop&auto=format"}
                 alt="Healthcare professional using laboratory equipment"
                 className="rounded-xl w-full object-cover aspect-[4/3]"
               />
